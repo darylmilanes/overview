@@ -23,6 +23,7 @@ const SCROLLABLE_CATEGORIES = new Set(['emotions', 'spiritual', 'relationships']
 async function loadContent() {
   try {
     const res = await fetch("content.json");
+    if(!res.ok)throw new Error("Content unavailable");
     const data = await res.json();
 
     if (Array.isArray(data)) {
@@ -55,8 +56,10 @@ async function loadContent() {
     }
 
     renderCategories();
+    if(searchInput.value.trim())searchInput.dispatchEvent(new Event("input"));
   } catch (err) {
     console.error("Failed to load content.json:", err);
+    searchResults.hidden=false;searchResults.textContent="Content could not load. Please reconnect and use Refresh.";
   }
 }
 loadContent();
@@ -167,6 +170,7 @@ function scoreMatches(terms) {
 
 // Display results (used by category view)
 function showResults(list, scrollable = false) {
+  if(!list.length){searchResults.hidden=false;searchResults.textContent="No matching topics.";return;}
   searchResults.hidden = false;
   searchResults.innerHTML = list
     .map(e => `<li data-id="${e.id}">${e.title}</li>`)
@@ -210,7 +214,9 @@ function openEntry(id) {
   document.body.style.right = '0';
   document.body.style.width = '100%';
 
+  entryDialog.setAttribute("aria-label",e.title);
   entryDialog.showModal();
+  entryContent.scrollTop=0;entryDialog.scrollTop=0;
 }
 
 // Close dialog when clicking on the backdrop (outside the dialog content)
