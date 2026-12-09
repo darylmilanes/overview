@@ -241,9 +241,7 @@ entryDialog.addEventListener('close', () => {
 
 // --- SERVICE WORKER ---
 
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("service-worker.js");
-}
+
 
 // Open store chooser dialog
 if (btnDownload) {
