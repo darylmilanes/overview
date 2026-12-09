@@ -14,3 +14,25 @@ button{font-family:inherit;min-height:44px}
 :focus-visible{outline:2px solid #4a90e2!important;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:0.01ms!important;animation-duration:0.01ms!important}}
 .topbar{min-height:64px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px}.brand{font-size:18px}.container{padding:12px 12px calc(24px + env(safe-area-inset-bottom,0px))}.hero h1{font-size:20px;color:#004080}.sub{font-size:14px;margin-bottom:12px}.search{border-radius:999px;padding:10px 16px;border-color:var(--collection-border)}.suggestions{border-radius:28px;height:auto;max-height:220px;padding:4px 8px}.suggestions li{min-height:44px;padding:10px 12px}.grid{gap:8px;padding-bottom:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.grid button{border-radius:28px;background:white;border:1px solid var(--collection-border);box-shadow:none;padding:12px;font-size:14px;overflow-wrap:anywhere}.entry,.store-dialog{border-radius:32px;background:#fff;border:1px solid var(--collection-border);box-shadow:none;margin:0}.entry::before{display:none}.entry .close{width:44px;height:44px;margin:0;background:#004080;color:#fff}.entry form[method=dialog]{top:8px;right:8px}#entryContent{padding:60px 16px 20px;font-size:16px;line-height:1.6}.scripture{font-family:Georgia,serif;font-size:17px;border-radius:28px;border:1px solid var(--collection-border);box-shadow:none;background:#fafeff}.store-dialog{padding:60px 16px 20px}.store-choices .btn.store{min-width:0}.btn.store,.store-choices .btn.store{border-radius:999px;background:#004080;box-shadow:none;min-height:44px}.bottom-panel{border:0;padding:12px;margin-top:12px}@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* v2.1 — common right-side navigation */
+header .collection-menu{position:absolute;right:12px;left:auto;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:999px;background:transparent;color:#fff;box-shadow:none;cursor:pointer;z-index:3}
+.collection-menu svg,.collection-links svg{width:20px;height:20px;flex:none}
+header .collection-menu:hover{background:#ffffff22;color:#fff}
+.collection-drawer{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:#474747;overflow:hidden;box-shadow:none;border-radius:0}
+.collection-drawer:not([open]){display:none}
+.collection-drawer[open]{display:flex;justify-content:flex-end;animation:collection-in .22s ease-out;background:linear-gradient(90deg,rgba(250,254,255,.12),rgba(250,254,255,.78) 52%,rgba(250,254,255,.94));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.collection-drawer::backdrop{background:rgba(250,254,255,.12)}
+.collection-panel{width:min(84%,380px);height:100%;overflow-y:auto;overscroll-behavior:contain;padding:calc(16px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) 12px;touch-action:pan-y}
+.collection-panel h2{font-size:15px;color:#004080;margin:8px 0 6px}
+.collection-links{display:grid;gap:2px;margin-bottom:16px}
+.collection-links a,.collection-links button{display:flex;align-items:center;gap:10px;min-height:44px;width:100%;padding:8px;color:#474747;text-decoration:none;font:500 14px var(--collection-font);background:transparent;border:0;border-radius:0;text-align:left;cursor:pointer}
+.collection-links [aria-current=page]{color:#004080;font-weight:700;background:#0040800b}
+.collection-panel #toc,.collection-panel #sidebar{position:static;inset:auto;transform:none;visibility:visible;width:100%;min-width:0;height:auto;max-height:none;overflow:visible;padding:0;margin:0;background:transparent;box-shadow:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;order:initial}
+.collection-panel .toc button{border-radius:0;min-height:44px}
+.collection-panel .category-title,.collection-panel .category-items li{cursor:pointer}
+.collection-panel .category-items li.active-item{background:#0040800b}
+.collection-panel .search-wrap{margin-top:8px}
+body.collection-open{overflow:hidden}
+@keyframes collection-in{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.collection-drawer[open]{animation:none}}
+@supports not (backdrop-filter:blur(1px)){.collection-drawer[open]{background:linear-gradient(90deg,rgba(250,254,255,.65),#fafeff 65%)}}
