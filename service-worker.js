@@ -1,50 +1,5 @@
-const CACHE_NAME = "overview-cache-v1";
-
-const ASSETS_TO_CACHE = [
-  "/overview/",
-  "/overview/index.html",
-  "/overview/style.css",
-  "/overview/app.js",
-  "/overview/content.json",
-  "/overview/icon-192.png",
-  "/overview/icon-512.png",
-  "/overview/manifest.webmanifest"
-];
-
-// INSTALL — store assets
-self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => {
-      return cache.addAll(ASSETS_TO_CACHE);
-    })
-  );
-  self.skipWaiting();
-});
-
-// ACTIVATE — remove old caches if needed
-self.addEventListener("activate", event => {
-  event.waitUntil(
-    caches.keys().then(cacheNames =>
-      Promise.all(
-        cacheNames
-          .filter(name => name !== CACHE_NAME)
-          .map(name => caches.delete(name))
-      )
-    )
-  );
-  self.clients.claim();
-});
-
-// FETCH — serve cached fallback offline
-self.addEventListener("fetch", event => {
-  event.respondWith(
-    caches.match(event.request).then(cachedResponse => {
-      return (
-        cachedResponse ||
-        fetch(event.request).catch(() =>
-          caches.match("/overview/index.html")
-        )
-      );
-    })
-  );
-});
+const CACHE_NAME="overview-cache-v2.0";
+const ASSETS=["./","./index.html","./style.css","./collection.css","./app.js","./content.json","./icon-192.png","./icon-512.png","./manifest.webmanifest"].map(p=>new URL(p,self.registration.scope).href);
+self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));});
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("overview-cache-")&&k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
+self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||!e.request.url.startsWith(self.registration.scope))return;e.respondWith(caches.open(CACHE_NAME).then(async c=>{if(e.request.mode==="navigate"){try{return await fetch(e.request)}catch{return await c.match(ASSETS[1])||Response.error()}}return await c.match(e.request)||fetch(e.request)}));});

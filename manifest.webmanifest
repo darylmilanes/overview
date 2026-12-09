@@ -2,10 +2,10 @@
   "name": "Overview — Encouragement & Scripture",
   "short_name": "Overview",
   "description": "Offline-friendly encouragement through Scripture for moments of overwhelm, sadness, prayer, or reflection.",
-  "start_url": "/overview/",
+  "start_url": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#fafeff",
+  "theme_color": "#004080",
   "icons": [
     {
       "src": "icon-192.png",
@@ -17,5 +17,6 @@
       "sizes": "512x512",
       "type": "image/png"
     }
-  ]
+  ],
+  "scope": "./"
 }

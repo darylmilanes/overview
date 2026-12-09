@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
   <title>Overview | Comfort in Scripture</title>
   <meta name="description" content="A gentle, offline comfort library with Scripture (KJV).">
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#004080" />
 
   <!-- Icons -->
   <link rel="apple-touch-icon" href="icon-192.png">
@@ -18,12 +18,14 @@
 
   <!-- Styles -->
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="collection.css">
 </head>
 <body>
 
   <header class="topbar">
     <div class="brand">Overview</div>
-  </header>
+    <span class="collection-version">v2.0</span>
+</header>
 
   <main class="container">
 
@@ -33,7 +35,7 @@
       <p class="sub">A pocket comfort library with Scripture.</p>
 
       <input
-        id="searchInput"
+        id="searchInput" aria-label="Search by feeling"
         class="search"
         type="search"
         placeholder="Type how you feel... (sad, lonely, overwhelmed...)"
