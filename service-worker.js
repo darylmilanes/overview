@@ -1,4 +1,4 @@
-const CACHE="overview-cache-v2.3";const ASSETS=["./","./index.html","./style.css","./collection.css","./pwa.css","./navigation.js","./pwa.js","./app.js","./content.json","./manifest.webmanifest","./icon-192.png","./icon-512.png"].map(p=>new URL(p,self.registration.scope).href);
-self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
+const CACHE="overview-cache-v2.4";const ASSETS=["./","./index.html","./style.css","./collection.css","./pwa.css","./navigation.js","./pwa.js","./app.js","./content.json","./manifest.webmanifest","./icon-192.png","./icon-512.png","./favicon.svg"].map(p=>new URL(p,self.registration.scope).href);
+self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("overview-cache-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||!e.request.url.startsWith(self.registration.scope))return;e.respondWith(caches.open(CACHE).then(async c=>{if(e.request.mode==="navigate")return await c.match(ASSETS[1])||fetch(e.request);return await c.match(e.request)||fetch(e.request)}))});
