@@ -1,4 +1,4 @@
-const CACHE_NAME="overview-cache-v2.1";
+const CACHE_NAME="overview-cache-v2.2";
 const ASSETS=["./","./index.html","./style.css","./collection.css","./navigation.js","./app.js","./content.json","./icon-192.png","./icon-512.png","./manifest.webmanifest"].map(p=>new URL(p,self.registration.scope).href);
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("overview-cache-")&&k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});

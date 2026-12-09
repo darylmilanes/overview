@@ -82,7 +82,7 @@ function showDefaultSuggestions() {
   document.getElementById('searchResults').innerHTML = defaults.map(t => `<li>${t}</li>`).join('');
 
   document.querySelectorAll('#searchResults li').forEach(li =>
-    li.addEventListener('click', () => openEntryByTitle(li.textContent))
+    makeResultAccessible(li, () => openEntryByTitle(li.textContent))
   );
 }
 
@@ -96,8 +96,8 @@ function renderCategories() {
   categoryGrid.innerHTML = "";
   categories.forEach(cat => {
     const btn = document.createElement("button");
-    btn.textContent = cat.name;
-    btn.addEventListener("click", () => showCategory(cat.key));
+    btn.textContent = cat.name; btn.setAttribute("aria-pressed","false");
+    btn.addEventListener("click", () => { categoryGrid.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b===btn))); showCategory(cat.key); });
     categoryGrid.appendChild(btn);
   });
 
@@ -115,13 +115,14 @@ function showCategory(catKey) {
 // --- SEARCH ---
 
 searchInput.addEventListener("input", () => {
+  categoryGrid.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed","false"));
   const term = searchInput.value.trim().toLowerCase();
   if (!term) return showDefaultSuggestions();
 
   const expanded = expandSynonyms(term);
   const matched = scoreMatches(expanded).slice(0, 6);
 
-  if (!matched.length) return clearSuggestions();
+  if (!matched.length) { searchResults.hidden=false; searchResults.innerHTML='<li class="collection-empty">No matching topics. Try another feeling or keyword.</li>'; return; }
 
   // map matched summary objects back to full entry objects
   const fullList = matched.map(m => entries.find(e => e.id === m.id)).filter(Boolean);
@@ -180,7 +181,7 @@ function showResults(list, scrollable = false) {
   }
 
   document.querySelectorAll("#searchResults li").forEach(li =>
-    li.addEventListener("click", () => openEntry(li.dataset.id))
+    makeResultAccessible(li, () => openEntry(li.dataset.id))
   );
 }
 
@@ -190,9 +191,10 @@ function openEntry(id) {
   const e = entries.find(x => x.id === id);
   if (!e) return;
 
+  entryContent.classList.add("collection-reading");
   entryContent.innerHTML = `
     <h3>${e.title}</h3>
-    <div class="scripture">${e.scripture.map(v => `<p>${v}</p>`).join("")}</div>
+    <div class="scripture collection-scripture">${e.scripture.map(v => `<p>${v}</p>`).join("")}</div>
     <section><strong>Context</strong><p>${e.context}</p></section>
     <section><strong>Reflection</strong><p>${e.reflection}</p></section>
     <section><strong>Prayer</strong><p>${e.prayer}</p></section>
@@ -299,3 +301,5 @@ if (storeIos) {
     storeDialog.close();
   });
 }
+
+function makeResultAccessible(li,action){li.tabIndex=0;li.setAttribute("role","button");li.addEventListener("click",action);li.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();action()}})}
